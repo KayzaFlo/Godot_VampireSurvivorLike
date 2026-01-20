@@ -1,0 +1,42 @@
+[gd_scene load_steps=7 format=3 uid="uid://dxudxalcc2ii0"]
+
+[ext_resource type="Texture2D" uid="uid://bfusdewvlkgmf" path="res://assets/Tiles/tile_0098.png" id="1_4flbx"]
+[ext_resource type="Script" uid="uid://beaff12mluwup" path="res://scripts/player.gd" id="1_onrkg"]
+[ext_resource type="Script" uid="uid://uih6o6ge2qd4" path="res://scripts/double_axe.gd" id="3_hqtel"]
+[ext_resource type="Texture2D" uid="uid://dm77dudsmde2h" path="res://assets/Tiles/tile_0118.png" id="3_i3pqv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_onrkg"]
+size = Vector2(16, 7)
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_hqtel"]
+radius = 8.0
+
+[node name="Player" type="CharacterBody2D"]
+collision_layer = 3
+script = ExtResource("1_onrkg")
+speed = 40
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(0, -8)
+texture = ExtResource("1_4flbx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(0, -3.5)
+shape = SubResource("RectangleShape2D_onrkg")
+
+[node name="DoubleAxePivot" type="Area2D" parent="."]
+position = Vector2(0, -7)
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("3_hqtel")
+
+[node name="Sprite2D" type="Sprite2D" parent="DoubleAxePivot"]
+position = Vector2(0, -20)
+texture = ExtResource("3_i3pqv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DoubleAxePivot"]
+position = Vector2(0, -22)
+shape = SubResource("CircleShape2D_hqtel")
+
+[connection signal="body_entered" from="DoubleAxePivot" to="DoubleAxePivot" method="_on_body_entered"]

@@ -1,0 +1,38 @@
+[gd_scene load_steps=5 format=3 uid="uid://cqq08hy7swnug"]
+
+[ext_resource type="Script" uid="uid://c3jru4n4r8gkk" path="res://scripts/ghost.gd" id="1_l5lq6"]
+[ext_resource type="Texture2D" uid="uid://bgdnnagdkniip" path="res://assets/Tiles/tile_0108.png" id="2_bbnym"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8f2c3"]
+radius = 5.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_l5lq6"]
+radius = 51.0392
+
+[node name="Ghost" type="CharacterBody2D"]
+collision_layer = 4
+collision_mask = 7
+script = ExtResource("1_l5lq6")
+speed = 20
+metadata/_edit_group_ = true
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = ExtResource("2_bbnym")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_8f2c3")
+
+[node name="NavigationAgent2D" type="NavigationAgent2D" parent="."]
+path_desired_distance = 3.0
+debug_enabled = true
+debug_path_custom_color = Color(1, 0, 0, 1)
+
+[node name="DetectArea" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="DetectArea"]
+shape = SubResource("CircleShape2D_l5lq6")
+debug_color = Color(0.54537565, 0.55994177, 0.23658946, 0.41960785)
+
+[connection signal="body_entered" from="DetectArea" to="." method="_on_detect_area_body_entered"]
